@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESSENZA LAB — Koku Keşif & Klon Laboratuvarı</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-logo-bg" id="ambientLogoBg" aria-hidden="true">
+    <img src="assets/logo/essenza-logo.png" alt="" onerror="this.style.display='none'; document.getElementById('ambientLogoText').style.opacity='0.045';" />
+    <span id="ambientLogoText" class="ambient-logo-fallback">ESSENZA</span>
+  </div>
+
+  <header class="top-header">
+    <div class="brand-wrap">
+      <div class="brand-mark-box">
+        <img src="assets/logo/essenza-logo.png" alt="Essenza Logo" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('brandFallbackText').style.display='inline-flex';" />
+        <span id="brandFallbackText" class="brand-fallback-badge" style="display:none;">ESSENZA</span>
+      </div>
+      <div>
+        <div class="brand-title">ESSENZA LAB</div>
+        <div class="brand-sub">PARFUMESSENZA • 100 KLON ARŞİVİ</div>
+      </div>
+    </div>
+
+    <nav class="main-tabs" role="tablist" aria-label="Keşif Modülleri">
+      <button class="tab-btn active" data-tab="lab" role="tab">Nota Laboratuvarı</button>
+      <button class="tab-btn" data-tab="scenes" role="tab">Karakter Sahneleri</button>
+      <button class="tab-btn" data-tab="dictionary" role="tab">Nota Sözlüğü</button>
+      <button class="tab-btn" data-tab="catalog" role="tab">100 Klon Arşivi</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- SEKME 1: NOTA LABORATUVARI -->
+    <section id="tab-lab" class="tab-panel active">
+      <div class="mode-bar">
+        <button class="mode-chip active" data-mode="notes">Nota Seçimi</button>
+        <button class="mode-chip" data-mode="pyramid">Üst / Orta / Alt Piramit</button>
+        <button class="mode-chip" data-mode="reference">Niş / Designer Referans</button>
+        <button class="mode-chip" data-mode="mood">Ruh Hali</button>
+        <button class="mode-chip surprise-chip" id="surpriseBtn">Rastgele Keşif</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="orbit-stage" id="orbitStage">
+          <div class="orbit-ring"></div>
+          <div class="orbit-center-bottle" id="orbitCenterBottle">
+            <div class="center-bottle-silhouette">
+              <span class="bottle-cap"></span>
+              <span class="bottle-neck"></span>
+              <span class="bottle-body">ESSENZA</span>
+            </div>
+            <div class="center-selected-count" id="centerCountLabel">0 Nota Seçili</div>
+          </div>
+          <div class="orbit-nodes" id="orbitNodes"></div>
+        </div>
+
+        <div class="controls-panel">
+          <div id="mode-notes" class="mode-view active">
+            <div class="panel-head">
+              <h2>Notaları Seç ve Kokuyu Çözümle</h2>
+              <button class="link-btn" id="clearNotesBtn">Temizle</button>
+            </div>
+            <p class="panel-desc">Yörüngeden veya aşağıdan 1–3 nota seç; ağırlık ve katman uyumuna göre 3 farklı klon rolü çıkaralım.</p>
+            <div class="selected-notes-strip" id="selectedNotesStrip"></div>
+            <div class="note-selector-grid" id="noteSelectorGrid"></div>
+          </div>
+
+          <div id="mode-pyramid" class="mode-view">
+            <h2>Üst / Orta / Alt Nota Piramidi</h2>
+            <p class="panel-desc">Açılış, kalp ve dip katmanında duymak istediğin notaları belirle.</p>
+            <div class="pyramid-grid">
+              <label class="field-group">
+                <span>Üst Nota (Açılış)</span>
+                <select id="pyramidTop"></select>
+              </label>
+              <label class="field-group">
+                <span>Orta Nota (Kalp)</span>
+                <select id="pyramidMid"></select>
+              </label>
+              <label class="field-group">
+                <span>Dip Nota (İz)</span>
+                <select id="pyramidBase"></select>
+              </label>
+            </div>
+          </div>
+
+          <div id="mode-reference" class="mode-view">
+            <h2>Niş veya Designer Referans Ara</h2>
+            <p class="panel-desc">Bildiğin lüks referansı veya klon adını yaz; en yakın muadil karakterleri görelim.</p>
+            <input type="text" id="referenceInput" class="text-input" placeholder="Örn: Angels' Share, Althaïr, Ganymede, Aventus, Naxos..." />
+            <div class="quick-ref-tags" id="quickRefTags"></div>
+          </div>
+
+          <div id="mode-mood" class="mode-view">
+            <h2>Ruh Haline Göre Koku Profili</h2>
+            <p class="panel-desc">Günün saatine ve hissetmek istediğin atmosfere dokun.</p>
+            <div class="mood-grid" id="moodGrid"></div>
+          </div>
+
+          <button class="primary-cta" id="analyzeBtn">Kokuyu Çözümle</button>
+        </div>
+      </div>
+
+      <section class="results-section" id="resultsSection">
+        <div class="section-header-row">
+          <div>
+            <h3 id="resultsTitle">3'lü Rol Analizi</h3>
+            <p class="section-sub" id="resultsSubtitle">Seçilen notalara göre 1. Ana Karakter, 2. Dengeli Harman ve 3. Yan Nota.</p>
+          </div>
+        </div>
+        <div class="roles-grid" id="rolesGrid"></div>
+      </section>
+    </section>
+
+    <!-- SEKME 2: KARAKTER SAHNELERİ -->
+    <section id="tab-scenes" class="tab-panel">
+      <div class="section-header-row">
+        <div>
+          <h2>15 Sinematik Karakter & Sahne</h2>
+          <p class="section-sub">Bir sahneye dokun; atmosferine uyan notalar canlansın ve başrol klonlar sahneye insin.</p>
+        </div>
+      </div>
+      <div class="scenes-grid" id="scenesGrid"></div>
+    </section>
+
+    <!-- SEKME 3: NOTA SÖZLÜĞÜ -->
+    <section id="tab-dictionary" class="tab-panel">
+      <div class="section-header-row">
+        <div>
+          <h2>İnteraktif Nota Sözlüğü</h2>
+          <p class="section-sub">Notaların fiziksel formunu, ten davranışını ve kör alım profilini incele; tek tıkla laboratuvara gönder.</p>
+        </div>
+        <input type="text" id="dictSearchInput" class="text-input compact-input" placeholder="Nota ara (vanilya, ud, kakule, bergamot...)" />
+      </div>
+      <div class="dictionary-grid" id="dictionaryGrid"></div>
+    </section>
+
+    <!-- SEKME 4: 100 KLON ARŞİVİ -->
+    <section id="tab-catalog" class="tab-panel">
+      <div class="section-header-row">
+        <div>
+          <h2>100 Klon Parfüm Arşivi</h2>
+          <p class="section-sub">Tüm arşivi marka, ilham referansı veya nota/akor ile filtrele; detayını aç veya keşif tepsine ekle.</p>
+        </div>
+        <div class="catalog-filters">
+          <input type="text" id="catalogSearchInput" class="text-input compact-input" placeholder="Parfüm, marka veya ilham ara..." />
+          <select id="vibeFilterSelect" class="select-input">
+            <option value="all">Tüm Karakterler</option>
+            <option value="warm-gourmand">Sıcak Gurme</option>
+            <option value="night-magnetic">Gece & Çekim</option>
+            <option value="fresh-clean">Ferah & Temiz</option>
+            <option value="dark-niche">Karanlık Niş</option>
+            <option value="tropical-exotic">Egzotik & Meyveli</option>
+            <option value="refined-calm">Zarif & Dingin</option>
+            <option value="power-signature">Güçlü İmza</option>
+          </select>
+        </div>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+  </main>
+
+  <!-- BENZER AMA FARKLI İKİLİ KIYAS MODAL -->
+  <div class="modal-backdrop" id="compareModal" aria-hidden="true">
+    <div class="modal-card compare-card">
+      <div class="modal-head">
+        <h3>Benzer Ama Farklı — İkili Kıyas</h3>
+        <button class="close-btn" id="closeCompareModal">✕</button>
+      </div>
+      <div id="compareBody"></div>
+    </div>
+  </div>
+
+  <!-- ESSENZA KEŞİF TEPSİSİ (ALT ÇEKMECE) -->
+  <aside class="tray-bar" id="trayBar">
+    <div class="tray-summary-strip" id="trayToggleBtn">
+      <div class="tray-left">
+        <span class="tray-pill" id="trayCountBadge">0 Şişe</span>
+        <span class="tray-style-text" id="trayStyleSummary">Henüz nota veya şişe seçilmedi — laboratuvarda keşfe başla.</span>
+      </div>
+      <span class="tray-expand-label" id="trayExpandLabel">Keşif Tepsisi ↑</span>
+    </div>
+
+    <div class="tray-drawer" id="trayDrawer">
+      <div class="tray-items" id="trayItems"></div>
+      <div class="tray-layering-box" id="trayLayeringBox"></div>
+      <div class="tray-recipe-box">
+        <div class="recipe-label">Hazır @parfumessenzaa Koku Reçetesi</div>
+        <pre class="recipe-pre" id="recipeText"></pre>
+        <div class="tray-actions">
+          <button class="secondary-btn" id="copyRecipeBtn">Reçeteyi Kopyala</button>
+          <a class="instagram-cta" id="instagramLinkBtn" href="https://www.instagram.com/parfumessenzaa/" target="_blank" rel="noopener noreferrer">
+            Instagram'dan Bilgi / Sipariş Al (@parfumessenzaa)
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast-banner" id="toastBanner"></div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
